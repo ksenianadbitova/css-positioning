@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 3: Взаимодействие блоков</title>
+    <link rel="stylesheet" href="style3.css">
+</head>
+<body>
+    <h1>Взаимодействие блоков с разным позиционированием</h1>
+    <p>Изучите, как блоки взаимодействуют друг с другом при разных типах позиционирования.</p>
+    
+    <div class="container">
+        <div class="box box1">Box 1: Static (по умолчанию)</div>
+        <div class="box box2">Box 2: Relative</div>
+        <div class="box box3">Box 3: Absolute</div>
+    </div>
+    
+    <div class="controls">
+        <h3>Экспериментируйте:</h3>
+        <button onclick="changePosition()">Поменять позиции Box1 и Box2</button>
+        <button onclick="changeZIndex()">Изменить z-index Box3</button>
+        <button onclick="changeOffset()">Изменить смещение Box2</button>
+        <button onclick="resetAll()">Сбросить всё</button>
+    </div>
+    
+    <script>
+        let isOriginal = true;
+        let highZIndex = false;
+        let offsetChanged = false;
+        
+        function changePosition() {
+            const box1 = document.querySelector('.box1');
+            const box2 = document.querySelector('.box2');
+            
+            if (isOriginal) {
+                box1.style.position = 'relative';
+                box1.style.top = '40px';
+                box1.style.left = '40px';
+                box1.textContent = 'Box 1: Relative';
+                
+                box2.style.position = 'static';
+                box2.style.top = '0';
+                box2.style.left = '0';
+                box2.textContent = 'Box 2: Static';
+            } else {
+                box1.style.position = 'static';
+                box1.style.top = '0';
+                box1.style.left = '0';
+                box1.textContent = 'Box 1: Static (по умолчанию)';
+                
+                box2.style.position = 'relative';
+                box2.style.top = '40px';
+                box2.style.left = '40px';
+                box2.textContent = 'Box 2: Relative';
+            }
+            
+            isOriginal = !isOriginal;
+        }
+        
+        function changeZIndex() {
+            const box3 = document.querySelector('.box3');
+            
+            if (highZIndex) {
+                box3.style.zIndex = '30';
+                box3.textContent = 'Box 3: Absolute (z-index: 30)';
+            } else {
+                box3.style.zIndex = '10';
+                box3.textContent = 'Box 3: Absolute (z-index: 10)';
+            }
+            
+            highZIndex = !highZIndex;
+        }
+        
+        function changeOffset() {
+            const box2 = document.querySelector('.box2');
+            
+            if (offsetChanged) {
+                box2.style.top = '40px';
+                box2.style.left = '40px';
+                box2.textContent = 'Box 2: Relative (top: 40px, left: 40px)';
+            } else {
+                box2.style.top = '80px';
+                box2.style.left = '80px';
+                box2.textContent = 'Box 2: Relative (top: 80px, left: 80px)';
+            }
+            
+            offsetChanged = !offsetChanged;
+        }
+        
+        function resetAll() {
+            location.reload();
+        }
+    </script>
+</body>
+</html>

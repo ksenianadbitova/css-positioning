@@ -1,0 +1,99 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background: #f5f5f5;
+}
+
+h1 {
+    color: darkblue;
+    text-align: center;
+}
+
+p {
+    text-align: center;
+    color: #666;
+    max-width: 600px;
+    margin: 0 auto 30px;
+}
+
+.container {
+    position: relative;
+    width: 600px;
+    height: 400px;
+    margin: 0 auto;
+    background: white;
+    border: 3px dashed #ccc;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.box {
+    width: 200px;
+    height: 120px;
+    padding: 20px;
+    border: 3px solid black;
+    font-weight: bold;
+    text-align: center;
+    line-height: 80px;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.box1 {
+    background: rgba(135, 206, 235, 0.8); /* lightblue */
+    position: static;
+    margin: 20px;
+}
+
+.box2 {
+    background: rgba(255, 165, 0, 0.8); /* orange */
+    position: relative;
+    top: 40px;
+    left: 40px;
+    margin: 20px;
+    z-index: 20;
+}
+
+.box3 {
+    background: rgba(70, 130, 180, 0.8); /* steelblue */
+    position: absolute;
+    top: 150px;
+    left: 150px;
+    width: 250px;
+    height: 150px;
+    line-height: 110px;
+    z-index: 10;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.controls {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 20px;
+    background: white;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.controls h3 {
+    margin-top: 0;
+    color: darkblue;
+}
+
+button {
+    margin: 5px;
+    padding: 10px 15px;
+    background: darkblue;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background: steelblue;
+}
